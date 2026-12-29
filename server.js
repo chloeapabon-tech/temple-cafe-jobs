@@ -3,7 +3,7 @@ import {employerPages} from './employer-pages.js';
 import http from 'node:http';
 const port=process.env.PORT||3000;
 const MAX_RESPONSE=2_000_000;
-const allowedHosts=new Set(['boards-api.greenhouse.io','api.ashbyhq.com','www.bing.com','careers.chobani.com','www.lacolombe.com','capheroasters.com','www.reanimatorcoffee.com','boards.greenhouse.io','job-boards.greenhouse.io','jobs.ashbyhq.com','jobs.lever.co','www.saxbyscoffee.com','saxbyscoffee.com']);
+const allowedHosts=new Set(['boards-api.greenhouse.io','api.ashbyhq.com','www.bing.com','careers.chobani.com','careers.compass-usa.com','www.lacolombe.com','capheroasters.com','www.reanimatorcoffee.com','boards.greenhouse.io','job-boards.greenhouse.io','jobs.ashbyhq.com','jobs.lever.co','www.saxbyscoffee.com','saxbyscoffee.com']);
 const seeds=[{kind:'greenhouse',id:'saxbys',name:'Saxbys'},{kind:'ashby',id:'blankstreet',name:'Blank Street'}];
 let jobs=[],runs=[],last=null;
 const temple=[39.9812,-75.1553];
