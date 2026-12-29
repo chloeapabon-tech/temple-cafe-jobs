@@ -5,8 +5,12 @@ const seeds=[
 {company:'Blank Street',url:'https://job-boards.greenhouse.io/blankstreet/jobs/8201370003',title:'Barista | Philadelphia'},
 {company:'Saxbys',url:'https://job-boards.greenhouse.io/saxbys/jobs/5259288002',title:'Team Member (TEMPLE UNIVERSITY)',coords:[39.9812,-75.1553]}
 ];
+seeds.push({company:'La Colombe',title:'PT Barista | PHL | Rittenhouse',url:'https://careers.chobani.com/job/Philadelphia-PT-Barista-PHL-Rittenhouse-PA-19019/1429955900/',date:'2026-12-11'});
+seeds.push({company:'La Colombe',title:'FT Bakery Shift Lead | PHL | Fishtown',url:'https://careers.chobani.com/job/Philadelphia-FT-Bakery-Shift-Lead-PHL-Fishtown-PA-19019/1391766200/',date:'2026-12-28'});
+seeds.push({company:'La Colombe',title:'FT Baker | PHL | Fishtown',url:'https://careers.chobani.com/job/Philadelphia-FT-Baker-PHL-Fishtown-PA-19019/1397315800/',date:'2026-12-25'});
+seeds.push({company:'La Colombe',title:'PT Porter | PHL | Fishtown',url:'https://careers.chobani.com/job/Philadelphia-PT-Porter-PHL-Fishtown-PA-19019/1453592800/',date:'2026-12-23'});
 const unescape=s=>String(s||'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"');
-function dateFrom(html){const m=html.match(/<time[^>]*datetime=["']([^"']+)/i)||html.match(/(?:Date|Posted)\s*:?\s*<[^>]+>\s*([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i);if(!m)return null;const n=Date.parse(m[1]);return Number.isFinite(n)?new Date(n).toISOString():null}
+function dateFrom(html){const plain=html.replace(/<[^>]*>/g,' ');const m=html.match(/<time[^>]*datetime=["']([^"']+)/i)||html.match(/(?:Date|Posted)\s*:?\s*<[^>]+>\s*([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i);const visible=plain.match(/\bDate\s*:\s*([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i);const v=m||visible;if(!v)return null;const n=Date.parse(v[1]);return Number.isFinite(n)?new Date(n).toISOString():null}
 function coords(j){const l=Array.isArray(j.jobLocation)?j.jobLocation[0]:j.jobLocation;const lat=Number(l?.geo?.latitude),lon=Number(l?.geo?.longitude);return Number.isFinite(lat)&&Number.isFinite(lon)&&lat!==0&&lon!==0&&Math.abs(lat)<=90&&Math.abs(lon)<=180?[lat,lon]:null}
 export async function employerPages(get,inspect){
  const logs=[],out=[],targets=new Map(seeds.map(s=>[s.url,s]));
